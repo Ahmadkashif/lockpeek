@@ -1,0 +1,10 @@
+alter table orders add column gift boolean not null default false;
+alter table orders add column token uuid default gen_random_uuid();
+alter table orders alter column status type varchar(40);
+alter table orders alter column id type bigint;
+create index orders_customer on orders (customer_id);
+create index concurrently orders_placed on orders (placed_at);
+alter table orders add constraint orders_customer_fk foreign key (customer_id) references customers (id);
+alter table orders alter column customer_id set not null;
+create table refunds (id bigint primary key, order_id int, amount numeric(10,2));
+create index refunds_order on refunds (order_id);
