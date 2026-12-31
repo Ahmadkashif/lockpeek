@@ -1,0 +1,82 @@
+{
+ "17": {
+  "alter_table": {
+   "statements": 506,
+   "lockpeek: who waits": 469,
+   "lockpeek: long": 490,
+   "lockpeek: rewrite": 504,
+   "lockpeek: all right": 457,
+   "simple: who waits": 332,
+   "simple: long": 456,
+   "simple: rewrite": 490,
+   "simple: all right": 309,
+   "rewrites": 34,
+   "lockpeek: rewrites found": 34,
+   "simple: rewrites found": 25
+  },
+  "keto": {
+   "statements": 8,
+   "lockpeek: who waits": 8,
+   "lockpeek: long": 8,
+   "lockpeek: rewrite": 8,
+   "lockpeek: all right": 8,
+   "simple: who waits": 8,
+   "simple: long": 8,
+   "simple: rewrite": 8,
+   "simple: all right": 8,
+   "rewrites": 0
+  },
+  "identity": {
+   "statements": 79,
+   "lockpeek: who waits": 79,
+   "lockpeek: long": 79,
+   "lockpeek: rewrite": 79,
+   "lockpeek: all right": 79,
+   "simple: who waits": 65,
+   "simple: long": 75,
+   "simple: rewrite": 75,
+   "simple: all right": 62,
+   "rewrites": 0
+  }
+ },
+ "18": {
+  "alter_table": {
+   "statements": 516,
+   "lockpeek: who waits": 481,
+   "lockpeek: long": 499,
+   "lockpeek: rewrite": 514,
+   "lockpeek: all right": 469,
+   "simple: who waits": 332,
+   "simple: long": 463,
+   "simple: rewrite": 500,
+   "simple: all right": 307,
+   "rewrites": 34,
+   "lockpeek: rewrites found": 34,
+   "simple: rewrites found": 25
+  },
+  "keto": {
+   "statements": 8,
+   "lockpeek: who waits": 8,
+   "lockpeek: long": 8,
+   "lockpeek: rewrite": 8,
+   "lockpeek: all right": 8,
+   "simple: who waits": 8,
+   "simple: long": 8,
+   "simple: rewrite": 8,
+   "simple: all right": 8,
+   "rewrites": 0
+  },
+  "identity": {
+   "statements": 79,
+   "lockpeek: who waits": 79,
+   "lockpeek: long": 79,
+   "lockpeek: rewrite": 79,
+   "lockpeek: all right": 79,
+   "simple: who waits": 65,
+   "simple: long": 75,
+   "simple: rewrite": 75,
+   "simple: all right": 62,
+   "rewrites": 0
+  }
+ }
+}
