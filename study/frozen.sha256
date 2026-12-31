@@ -1,0 +1,4 @@
+0fa407f0d06b946d57349b6e462d7199313108eb261ec8cd25980826c78e0bb5  src/lockpeek/judge.py
+92a91aa1461294f58d52b8c44967b0c0dfc04efa2d5ad205e6f96e70c3c6c4ea  src/lockpeek/words.py
+ce5629175b13198885dbcb3978c21a63cc4ffd35e46d4e53871e7b61edf3658d  scripts/study.py
+bd033fd252f4389b3a1253a408bb6ae4dfd0459f6c64debccde3ee3674c93dee  scripts/measure.py

@@ -1,0 +1,488 @@
+{
+ "17": {
+  "check": [
+   {
+    "sql": "alter table t add constraint k check(b>0) not valid",
+    "ran": true,
+    "locks": {
+     "t": [
+      "AccessExclusiveLock"
+     ]
+    },
+    "work": false
+   },
+   {
+    "sql": "alter table t validate constraint k",
+    "ran": true,
+    "locks": {
+     "t": [
+      "ShareUpdateExclusiveLock"
+     ]
+    },
+    "work": true
+   }
+  ],
+  "foreign key": [
+   {
+    "sql": "alter table t add constraint f foreign key(b) references p(id) not valid",
+    "ran": true,
+    "locks": {
+     "p": [
+      "AccessShareLock",
+      "ShareRowExclusiveLock"
+     ],
+     "t": [
+      "AccessShareLock",
+      "ShareRowExclusiveLock"
+     ]
+    },
+    "work": false
+   },
+   {
+    "sql": "alter table t validate constraint f",
+    "ran": true,
+    "locks": {
+     "p": [
+      "AccessShareLock",
+      "RowShareLock"
+     ],
+     "t": [
+      "AccessShareLock",
+      "ShareUpdateExclusiveLock"
+     ]
+    },
+    "work": true
+   }
+  ],
+  "not null, by check": [
+   {
+    "sql": "alter table t add constraint n check(b is not null) not valid",
+    "ran": true,
+    "locks": {
+     "t": [
+      "AccessExclusiveLock"
+     ]
+    },
+    "work": false
+   },
+   {
+    "sql": "alter table t validate constraint n",
+    "ran": true,
+    "locks": {
+     "t": [
+      "ShareUpdateExclusiveLock"
+     ]
+    },
+    "work": true
+   },
+   {
+    "sql": "alter table t alter column b set not null",
+    "ran": true,
+    "locks": {
+     "t": [
+      "AccessExclusiveLock"
+     ]
+    },
+    "work": false
+   }
+  ],
+  "unique": [
+   {
+    "sql": "create unique index u on t(id)",
+    "ran": true,
+    "locks": {
+     "t": [
+      "ShareLock"
+     ]
+    },
+    "work": true
+   },
+   {
+    "sql": "alter table t add constraint u unique using index u",
+    "ran": true,
+    "locks": {
+     "t": [
+      "AccessExclusiveLock"
+     ]
+    },
+    "work": false
+   }
+  ],
+  "primary key": [
+   {
+    "sql": "create unique index u on t(id)",
+    "ran": true,
+    "locks": {
+     "t": [
+      "ShareLock"
+     ]
+    },
+    "work": true
+   },
+   {
+    "sql": "alter table t add constraint u primary key using index u",
+    "ran": true,
+    "locks": {
+     "t": [
+      "AccessExclusiveLock"
+     ]
+    },
+    "work": false
+   }
+  ],
+  "default for every row": [
+   {
+    "sql": "alter table t add column k uuid",
+    "ran": true,
+    "locks": {
+     "t": [
+      "AccessExclusiveLock"
+     ]
+    },
+    "work": false
+   },
+   {
+    "sql": "alter table t alter column k set default gen_random_uuid()",
+    "ran": true,
+    "locks": {
+     "t": [
+      "AccessExclusiveLock"
+     ]
+    },
+    "work": false
+   }
+  ],
+  "attach a partition": [
+   {
+    "sql": "alter table big attach partition big2 for values from (10) to (20)",
+    "ran": true,
+    "locks": {
+     "big": [
+      "ShareUpdateExclusiveLock"
+     ],
+     "big2": [
+      "AccessExclusiveLock"
+     ]
+    },
+    "work": true
+   }
+  ],
+  "attach a partition with a matching check": [
+   {
+    "sql": "alter table big2 add check(a>=10 and a<20)",
+    "ran": true,
+    "locks": {
+     "big2": [
+      "AccessExclusiveLock"
+     ]
+    },
+    "work": true
+   },
+   {
+    "sql": "alter table big attach partition big2 for values from (10) to (20)",
+    "ran": true,
+    "locks": {
+     "big": [
+      "ShareUpdateExclusiveLock"
+     ],
+     "big2": [
+      "AccessExclusiveLock"
+     ]
+    },
+    "work": false
+   }
+  ],
+  "create index concurrently": [
+   {
+    "sql": "create index concurrently x on t(c)",
+    "locks": {
+     "t": [
+      "ShareUpdateExclusiveLock"
+     ]
+    }
+   }
+  ],
+  "drop index concurrently": [
+   {
+    "sql": "drop index concurrently tb",
+    "locks": {
+     "t": [
+      "ShareUpdateExclusiveLock"
+     ]
+    }
+   }
+  ],
+  "reindex concurrently": [
+   {
+    "sql": "reindex table concurrently t",
+    "locks": {
+     "t": [
+      "ShareUpdateExclusiveLock"
+     ]
+    }
+   }
+  ],
+  "detach concurrently": [
+   {
+    "sql": "alter table big detach partition big1 concurrently",
+    "locks": {
+     "big": []
+    }
+   }
+  ]
+ },
+ "18": {
+  "check": [
+   {
+    "sql": "alter table t add constraint k check(b>0) not valid",
+    "ran": true,
+    "locks": {
+     "t": [
+      "AccessExclusiveLock"
+     ]
+    },
+    "work": false
+   },
+   {
+    "sql": "alter table t validate constraint k",
+    "ran": true,
+    "locks": {
+     "t": [
+      "ShareUpdateExclusiveLock"
+     ]
+    },
+    "work": true
+   }
+  ],
+  "foreign key": [
+   {
+    "sql": "alter table t add constraint f foreign key(b) references p(id) not valid",
+    "ran": true,
+    "locks": {
+     "p": [
+      "AccessShareLock",
+      "ShareRowExclusiveLock"
+     ],
+     "t": [
+      "AccessShareLock",
+      "ShareRowExclusiveLock"
+     ]
+    },
+    "work": false
+   },
+   {
+    "sql": "alter table t validate constraint f",
+    "ran": true,
+    "locks": {
+     "p": [
+      "AccessShareLock",
+      "RowShareLock"
+     ],
+     "t": [
+      "AccessShareLock",
+      "ShareUpdateExclusiveLock"
+     ]
+    },
+    "work": true
+   }
+  ],
+  "not null, by check": [
+   {
+    "sql": "alter table t add constraint n check(b is not null) not valid",
+    "ran": true,
+    "locks": {
+     "t": [
+      "AccessExclusiveLock"
+     ]
+    },
+    "work": false
+   },
+   {
+    "sql": "alter table t validate constraint n",
+    "ran": true,
+    "locks": {
+     "t": [
+      "ShareUpdateExclusiveLock"
+     ]
+    },
+    "work": true
+   },
+   {
+    "sql": "alter table t alter column b set not null",
+    "ran": true,
+    "locks": {
+     "t": [
+      "AccessExclusiveLock"
+     ]
+    },
+    "work": false
+   }
+  ],
+  "not null, 18 only": [
+   {
+    "sql": "alter table t add constraint n not null b not valid",
+    "ran": true,
+    "locks": {
+     "t": [
+      "AccessExclusiveLock"
+     ]
+    },
+    "work": false
+   },
+   {
+    "sql": "alter table t validate constraint n",
+    "ran": true,
+    "locks": {
+     "t": [
+      "ShareUpdateExclusiveLock"
+     ]
+    },
+    "work": true
+   }
+  ],
+  "unique": [
+   {
+    "sql": "create unique index u on t(id)",
+    "ran": true,
+    "locks": {
+     "t": [
+      "ShareLock"
+     ]
+    },
+    "work": true
+   },
+   {
+    "sql": "alter table t add constraint u unique using index u",
+    "ran": true,
+    "locks": {
+     "t": [
+      "AccessExclusiveLock"
+     ]
+    },
+    "work": false
+   }
+  ],
+  "primary key": [
+   {
+    "sql": "create unique index u on t(id)",
+    "ran": true,
+    "locks": {
+     "t": [
+      "ShareLock"
+     ]
+    },
+    "work": true
+   },
+   {
+    "sql": "alter table t add constraint u primary key using index u",
+    "ran": true,
+    "locks": {
+     "t": [
+      "AccessExclusiveLock"
+     ]
+    },
+    "work": false
+   }
+  ],
+  "default for every row": [
+   {
+    "sql": "alter table t add column k uuid",
+    "ran": true,
+    "locks": {
+     "t": [
+      "AccessExclusiveLock"
+     ]
+    },
+    "work": false
+   },
+   {
+    "sql": "alter table t alter column k set default gen_random_uuid()",
+    "ran": true,
+    "locks": {
+     "t": [
+      "AccessExclusiveLock"
+     ]
+    },
+    "work": false
+   }
+  ],
+  "attach a partition": [
+   {
+    "sql": "alter table big attach partition big2 for values from (10) to (20)",
+    "ran": true,
+    "locks": {
+     "big": [
+      "ShareUpdateExclusiveLock"
+     ],
+     "big2": [
+      "AccessExclusiveLock"
+     ]
+    },
+    "work": true
+   }
+  ],
+  "attach a partition with a matching check": [
+   {
+    "sql": "alter table big2 add check(a>=10 and a<20)",
+    "ran": true,
+    "locks": {
+     "big2": [
+      "AccessExclusiveLock"
+     ]
+    },
+    "work": true
+   },
+   {
+    "sql": "alter table big attach partition big2 for values from (10) to (20)",
+    "ran": true,
+    "locks": {
+     "big": [
+      "ShareUpdateExclusiveLock"
+     ],
+     "big2": [
+      "AccessExclusiveLock"
+     ]
+    },
+    "work": false
+   }
+  ],
+  "create index concurrently": [
+   {
+    "sql": "create index concurrently x on t(c)",
+    "locks": {
+     "t": [
+      "ShareUpdateExclusiveLock"
+     ]
+    }
+   }
+  ],
+  "drop index concurrently": [
+   {
+    "sql": "drop index concurrently tb",
+    "locks": {
+     "t": [
+      "ShareUpdateExclusiveLock"
+     ]
+    }
+   }
+  ],
+  "reindex concurrently": [
+   {
+    "sql": "reindex table concurrently t",
+    "locks": {
+     "t": [
+      "ShareUpdateExclusiveLock"
+     ]
+    }
+   }
+  ],
+  "detach concurrently": [
+   {
+    "sql": "alter table big detach partition big1 concurrently",
+    "locks": {
+     "big": []
+    }
+   }
+  ]
+ }
+}
